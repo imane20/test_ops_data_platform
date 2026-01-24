@@ -1,8 +1,12 @@
 [Unit]
 Description=Metrics Collector HTTP health service
 After=network.target
+
 [Service]
-ExecStart=/home/imane_sami/test_ops_data_platform/part1_pyinfra/metrics_collector.py
+ExecStart=/usr/bin/python3 /opt/metrics-collector/metrics_collector.py
 Restart=always
+StandardOutput=journal
+StandardError=journal
+
 [Install]
 WantedBy=multi-user.target
