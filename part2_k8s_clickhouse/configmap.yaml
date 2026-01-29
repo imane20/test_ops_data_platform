@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: clickhouse-config
+  labels:
+    app: clickhouse
+data:
+  # Custom ClickHouse settings mounted to /etc/clickhouse-server/config.d/
+  # This demonstrates configuration management for production deployments
+  custom.xml: |
+    <?xml version="1.0"?>
+    <clickhouse>
+      <!-- Query execution limits -->
+      <max_execution_time>60</max_execution_time>
+      
+      <!-- Enable query logging for debugging -->
+      <log_queries>1</log_queries>
+      
+      <!-- Memory limits for queries (prevent OOM) -->
+      <max_memory_usage>300000000</max_memory_usage>
+      
+      <!-- Connection limits -->
+      <max_connections>100</max_connections>
+    </clickhouse>
